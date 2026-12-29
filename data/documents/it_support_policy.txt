@@ -1,0 +1,29 @@
+# Vaayu Infra Solutions
+## IT Support Policy
+
+**Document Type:** Information Technology Policy  
+**Department:** IT Support  
+**Version:** 1.0
+
+### 1. IT Support Requests
+Employees must raise IT-related issues through the company's IT support portal.
+
+### 2. Password Reset
+Employees who forget their passwords must use the official password reset option on the company login page. If the reset fails, they must contact the IT support team.
+
+### 3. Laptop Issues
+Employees experiencing laptop hardware or software problems must create a support ticket with a description of the issue.
+
+### 4. Access Requests
+Employees requiring access to company applications or systems must submit an access request through the IT support portal. Approval from their reporting manager is required.
+
+### 5. Security Requirements
+Employees must not share their passwords with anyone. They must lock their computers when leaving their workstations.
+
+### 6. Support Escalation
+If an IT issue remains unresolved, employees can request escalation through the IT support portal.
+
+### 7. Contact Information
+For technical assistance, employees should contact the IT support team through the official support portal.
+
+**Note:** This is a fictional policy created for the Enterprise Knowledge Assistant project.

@@ -1,0 +1,29 @@
+# Vaayu Infra Solutions
+## Employee Onboarding Policy
+
+**Document Type:** Employee Onboarding Policy  
+**Department:** Human Resources  
+**Version:** 1.0
+
+### 1. Welcome and Orientation
+All new employees must attend an onboarding orientation conducted by the Human Resources department.
+
+### 2. Employee Documentation
+New employees must submit the required identity, educational and employment documents to the HR department.
+
+### 3. Employee ID
+HR will coordinate the creation of an employee ID after the required documents are verified.
+
+### 4. IT Equipment
+The IT department will provide eligible employees with company laptops and necessary system access.
+
+### 5. Account Setup
+New employees must activate their official company email and complete the required account setup procedures.
+
+### 6. Training
+New employees must complete the assigned induction and mandatory security awareness training.
+
+### 7. Reporting Manager
+Each new employee will be assigned a reporting manager who will guide them through their initial responsibilities.
+
+**Note:** This is a fictional policy created for the Enterprise Knowledge Assistant project.

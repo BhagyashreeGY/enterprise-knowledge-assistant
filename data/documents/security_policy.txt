@@ -1,0 +1,29 @@
+# Vaayu Infra Solutions
+## Information Security Policy
+
+**Document Type:** Information Security Policy  
+**Department:** Information Security  
+**Version:** 1.0
+
+### 1. Password Security
+Employees must create strong passwords using a combination of uppercase letters, lowercase letters, numbers and special characters.
+
+### 2. Multi-Factor Authentication
+Employees must enable multi-factor authentication (MFA) wherever it is supported by company applications.
+
+### 3. Data Protection
+Employees must store company-sensitive information only in approved company storage systems.
+
+### 4. Phishing Awareness
+Employees must not open suspicious email attachments or click unknown links. Suspicious emails must be reported to the IT security team.
+
+### 5. Device Security
+Employees must keep their devices updated with approved security patches and antivirus protection.
+
+### 6. Incident Reporting
+Employees must immediately report suspected security incidents, unauthorized access or data leaks to the IT security team.
+
+### 7. Access Control
+Employees should access only the company systems and information required for their job responsibilities.
+
+**Note:** This is a fictional policy created for the Enterprise Knowledge Assistant project.

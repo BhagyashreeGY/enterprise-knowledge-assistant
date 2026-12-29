@@ -1,0 +1,29 @@
+# Vaayu Infra Solutions
+## HR Leave Policy
+
+**Document Type:** Human Resources Policy  
+**Department:** HR  
+**Version:** 1.0
+
+### 1. Annual Leave
+Employees are entitled to 18 days of paid annual leave per calendar year.
+
+### 2. Sick Leave
+Employees are entitled to 12 days of sick leave per calendar year. A medical certificate may be requested for extended sick leave.
+
+### 3. Casual Leave
+Employees are entitled to 6 days of casual leave per calendar year.
+
+### 4. Leave Application Process
+Employees must submit leave requests through the company's HR portal. Requests should be submitted at least 3 working days before the planned leave, except in emergencies.
+
+### 5. Approval Process
+Leave requests must be approved by the employee's reporting manager. Employees should receive approval before proceeding with planned leave.
+
+### 6. Emergency Leave
+In case of an emergency, employees must inform their reporting manager as soon as possible and submit the leave request afterward.
+
+### 7. Contact Information
+For questions about leave policies, employees should contact the HR department.
+
+**Note:** This is a fictional policy created for the Enterprise Knowledge Assistant project.

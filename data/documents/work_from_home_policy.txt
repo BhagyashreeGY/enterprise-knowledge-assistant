@@ -1,0 +1,29 @@
+# Vaayu Infra Solutions
+## Work From Home Policy
+
+**Document Type:** Workplace Policy  
+**Department:** Human Resources  
+**Version:** 1.0
+
+### 1. Eligibility
+Employees may work from home based on their job responsibilities and manager approval.
+
+### 2. Approval Process
+Employees must obtain approval from their reporting manager before working remotely.
+
+### 3. Working Hours
+Employees working remotely must follow their assigned working hours and remain available during official working hours.
+
+### 4. Attendance
+Employees must record their attendance using the company's approved attendance system.
+
+### 5. Communication
+Employees must remain reachable through approved company communication tools, including email and messaging applications.
+
+### 6. Data Security
+Employees must use secure internet connections and approved company devices when accessing company information remotely.
+
+### 7. Equipment
+Employees must take proper care of company-provided laptops and other equipment while working remotely.
+
+**Note:** This is a fictional policy created for the Enterprise Knowledge Assistant project.
