@@ -3,39 +3,47 @@ from vector_store import search_documents
 from llm import get_llm
 
 
-def answer_question(question):
-    # Step 1: Retrieve relevant documents from saved FAISS database
-    results = search_documents(question)
+def rewrite_question(question, chat_history):
+    """
+    Converts a follow-up question into a standalone question
+    using previous conversation history.
+    """
 
-    # Step 2: Collect retrieved information
-    context = "\n\n".join(
-        document.page_content for document in results
-    )
+    if not chat_history:
+        return question
 
-    # Step 3: Prepare the prompt
+    history_text = ""
+
+    for message in chat_history:
+        history_text += (
+            f"{message['role']}: {message['content']}\n"
+        )
+
     prompt = f"""
-You are an AI assistant for Vaayu Infra Solutions.
+You are a question rewriting assistant.
 
-Answer the question using ONLY the information
-provided in the context below.
+Your task is to rewrite the user's latest question
+as a standalone question using the conversation history.
 
-If the answer is not available in the context,
-clearly say that you do not have that information.
+Conversation History:
+{history_text}
 
-Context:
-{context}
-
-Question:
+Latest Question:
 {question}
 
-Answer:
+Instructions:
+1. Understand what the user is referring to.
+2. Include the necessary context from previous messages.
+3. Do not answer the question.
+4. Do not add information that is not in the conversation.
+5. Return only the rewritten question.
+
+Rewritten Question:
 """
 
-    # Step 4: Generate answer using Gemini
     llm = get_llm()
     response = llm.invoke(prompt)
 
-    # Step 5: Extract clean text from Gemini response
     answer = response.content
 
     if isinstance(answer, list):
@@ -45,39 +53,54 @@ Answer:
             if isinstance(block, dict) and "text" in block
         )
 
-    return answer
+    return answer.strip()
 
 
+def answer_question(question, chat_history=None):
 
-from vector_store import search_documents
-from llm import get_llm
+    if chat_history is None:
+        chat_history = []
 
+    # Step 1: Rewrite the question using conversation history
+    standalone_question = rewrite_question(
+        question,
+        chat_history
+    )
 
-def answer_question(question):
-    results = search_documents(question)
+    print("\nRewritten Question:", standalone_question)
+
+    # Step 2: Retrieve documents using the rewritten question
+    results = search_documents(standalone_question)
 
     context = "\n\n".join(
         document.page_content for document in results
     )
 
+    # Step 3: Create the final prompt
     prompt = f"""
-You are an AI assistant for Vaayu Infra Solutions.
+You are an Enterprise Knowledge Assistant.
 
-Answer the question using ONLY the information
-provided in the context below.
+Previous Conversation:
+{chat_history}
 
-If the answer is not available in the context,
-clearly say that you do not have that information.
-
-Context:
+Retrieved Document Context:
 {context}
 
-Question:
+Current Question:
 {question}
+
+Instructions:
+1. Answer using only the retrieved document context.
+2. Use conversation history to understand the question.
+3. If the answer is unavailable in the context,
+   clearly say that it is not available in the provided documents.
+4. Do not invent company policies.
+5. Give clear and simple answers.
 
 Answer:
 """
 
+    # Step 4: Generate the final answer
     llm = get_llm()
     response = llm.invoke(prompt)
 
@@ -95,17 +118,27 @@ Answer:
 
 if __name__ == "__main__":
 
+    history = []
+
     questions = [
-        "How many annual leaves can employees take?",
-        "How should employees report suspicious emails?",
-        "How can employees reset their forgotten passwords?",
-        "What is the company's maternity leave policy?"
+        "How many annual leaves do employees get?",
+        "What if I need more?"
     ]
 
     for question in questions:
-        print("\n" + "=" * 60)
-        print("Question:", question)
 
-        answer = answer_question(question)
+        print("\nQuestion:", question)
+
+        answer = answer_question(question, history)
 
         print("\nAI Assistant:", answer)
+
+        history.append({
+            "role": "user",
+            "content": question
+        })
+
+        history.append({
+            "role": "assistant",
+            "content": answer
+        })

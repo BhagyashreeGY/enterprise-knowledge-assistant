@@ -3,7 +3,6 @@ import sys
 from pathlib import Path
 import streamlit as st
 
-# Connect the src folder to our application
 sys.path.insert(
     0, str(Path(__file__).resolve().parent / "src")
 )
@@ -27,32 +26,44 @@ st.write(
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
-# Display previous conversation
+# Display previous messages
 for message in st.session_state.messages:
     with st.chat_message(message["role"]):
         st.write(message["content"])
 
-# Accept a new question
+# Accept new question
 question = st.chat_input("Ask your question here...")
 
 if question:
 
-    # Display and store user question
+    # Display user question
     st.chat_message("user").write(question)
 
-    st.session_state.messages.append(
-        {"role": "user", "content": question}
-    )
+    # Store user question
+    st.session_state.messages.append({
+        "role": "user",
+        "content": question
+    })
 
-    # Generate and display answer
+    # Get previous conversation, excluding current question
+    chat_history = st.session_state.messages[:-1]
+
+    # Generate contextual answer
     with st.chat_message("assistant"):
-        with st.spinner("Searching documents and generating answer..."):
-            answer = answer_question(question)
+
+        with st.spinner("Thinking and searching documents..."):
+
+            answer = answer_question(
+                question,
+                chat_history
+            )
 
         st.write(answer)
 
     # Store assistant answer
-    st.session_state.messages.append(
-        {"role": "assistant", "content": answer}
-    )
+    st.session_state.messages.append({
+        "role": "assistant",
+        "content": answer
+    })
+
 
